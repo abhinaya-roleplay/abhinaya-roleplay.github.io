@@ -121,6 +121,38 @@ const css = `
 .wps{width:46px;height:46px;border-radius:50%;border:3px solid transparent;padding:0}.wps.on{border-color:#fff}
 .sub2{color:#98989f;font-size:13px;margin:0 6px 4px;text-transform:uppercase}
 
+.dc{position:absolute;inset:0;background:#1e1f22;display:flex;padding-top:50px;color:#dbdee1;font-size:16px}
+.drl{width:72px;padding-top:8px;display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.dhm,.dsv{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;position:relative;flex:none}
+.dhm{background:#5865f2}.dsv{border-radius:16px;background:#2b2d31}.dsv img{width:34px}
+.dpl{position:absolute;left:-12px;top:10px;width:4px;height:28px;border-radius:0 4px 4px 0;background:#fff}
+.dsp{width:32px;height:2px;background:#35363c;border-radius:1px}
+.dpn{flex:1;min-width:0;background:#2b2d31;border-radius:22px 0 0 0;display:flex;flex-direction:column;overflow:hidden;margin-bottom:84px}
+.dpt{height:48px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;font-weight:700;border-bottom:1px solid #1f2023;flex:none}
+.dls{flex:1;overflow-y:auto;padding:12px 8px;touch-action:pan-y}
+.dcat{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#949ba4;letter-spacing:.3px;padding:8px 8px 4px}
+.dcr{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:8px;color:#f2f3f5;font-weight:600;cursor:pointer}
+.dcr:active{background:#35373c}.dcr svg{color:#949ba4;flex:none}
+.dcta{margin:8px 12px 12px;background:#5865f2;color:#fff;text-align:center;font-weight:600;padding:12px;border-radius:8px;text-decoration:none;flex:none}
+.dtb{position:absolute;left:0;right:0;bottom:0;height:84px;background:#1e1f22;border-top:1px solid #2b2d31;display:flex;justify-content:space-around;padding-top:8px}
+.dtab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#949ba4;width:80px;height:44px}.dtab.on{color:#fff}
+.dch{position:absolute;inset:0;background:#313338;display:flex;flex-direction:column;padding-top:50px;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:2}
+.dch.on{transform:none}
+.dhd{height:48px;display:flex;align-items:center;gap:6px;padding:0 12px;font-weight:700;border-bottom:1px solid #26272b;flex:none}
+.dbk{background:none;border:0;color:#dbdee1;font-size:32px;line-height:1;padding:0 8px 4px 0}.dhs{color:#949ba4;display:flex}
+.dms{flex:1;overflow-y:auto;touch-action:pan-y;padding:8px 0 12px}
+.dds{display:flex;align-items:center;gap:8px;color:#949ba4;font-size:12px;font-weight:600;margin:14px 16px 8px}
+.dds::before,.dds::after{content:"";flex:1;height:1px;background:#3f4147}
+.dm{display:flex;gap:12px;padding:3px 16px;margin-top:14px}.dm.g{padding-left:68px;margin-top:0}
+.dav{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;color:#fff}
+.dmc{min-width:0;flex:1}.dmh{display:flex;align-items:baseline;gap:8px}.dmh b{font-size:16px}.dmh small{color:#949ba4;font-size:12px}
+.dtx{font-size:16px;line-height:1.35;color:#dbdee1;overflow-wrap:anywhere}.dtx div{min-height:1.35em}
+.dg1{font-size:24px;font-weight:700;margin:6px 0 2px;color:#fff}.dg2{font-size:20px;font-weight:700;margin:6px 0 2px;color:#fff}.dg3{font-size:17px;font-weight:700;margin:4px 0;color:#fff}
+.dtx code{background:#1e1f22;border-radius:4px;padding:1px 5px;font-size:14.5px;font-family:ui-monospace,Menlo,monospace}
+.dmn{background:#5865f24d;color:#c9cdfb;border-radius:4px;padding:0 3px}
+.dim2{max-width:100%;max-height:260px;border-radius:8px;margin-top:6px;display:block}
+.dinp{margin:0 12px 34px;background:#383a40;border-radius:10px;padding:12px 14px;color:#6d6f78;font-size:15px;flex:none}
+
 `;
 document.head.append(Object.assign(mk('style'), { textContent: css }));
 document.head.append(Object.assign(mk('link'), { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap' }));
@@ -432,6 +464,69 @@ VIEW.pho = () => {
   if (!PICS.length) w.append(tx('p', 'row', 'Belum ada foto. Ambil lewat Kamera.'));
   PICS.forEach(u => { const i = mk('img'); i.src = u; i.onclick = () => { const o = mk('div', 'big2'), x = mk('img'); x.src = u; o.append(x); o.onclick = () => o.remove(); ap.append(o); }; g.append(i); });
   w.append(g); return w;
+};
+
+/* ---------- aplikasi Discord ---------- */
+const hue = n => { let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+function dcTime(ms) {
+  const d = new Date(ms), n = new Date(), p = x => String(x).padStart(2, '0'), t = p(d.getHours()) + '.' + p(d.getMinutes());
+  const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(), df = Math.round((day(n) - day(d)) / 864e5);
+  return df === 0 ? 'Hari ini pukul ' + t : df === 1 ? 'Kemarin pukul ' + t : p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear();
+}
+function dcText(txt) {
+  const box = mk('div', 'dtx');
+  txt.split('\n').forEach(line => {
+    const h = line.match(/^(#{1,3})\s+(.*)/), row = mk('div', h ? 'dg' + h[1].length : '');
+    const body = h ? h[2] : line.replace(/^\s*[-*]\s+/, '• ');
+    body.split(/(\*\*[^*]+\*\*|`[^`]+`|@\S+|#\S+)/).forEach(p => {
+      if (!p) return;
+      if (p.startsWith('**') && p.length > 4) row.append(tx('b', '', p.slice(2, -2)));
+      else if (p.startsWith('`') && p.length > 2) row.append(tx('code', '', p.slice(1, -1)));
+      else if (/^[@#]\S/.test(p)) row.append(tx('span', 'dmn', p));
+      else row.append(document.createTextNode(p));
+    });
+    box.append(row);
+  });
+  return box;
+}
+VIEW.discord = () => {
+  const w = mk('div', 'dc'), rail = mk('div', 'drl'), panel = mk('div', 'dpn'), chat = mk('div', 'dch');
+  const hash = svg('<path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>', 20);
+  const chev = c => svg('<path d="M6 9l6 6 6-6" stroke="' + c + '" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>', 14);
+  const home = mk('div', 'dhm', svg('<path d="M5 6h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-4 3.5V17H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#fff"/>', 26));
+  home.onclick = () => toast('Tidak tersedia di simulasi');
+  rail.append(home, mk('div', 'dsp'), mk('div', 'dsv', '<i class="dpl"></i><img src="logo.png" alt="">'));
+  const list = mk('div', 'dls'); list.append(mk('div', 'dcat', chev('#949ba4') + '&nbsp;INFORMASI'));
+  [['pengumuman', () => D.announcements], ['update', () => D.updates]].forEach(([n, get]) => {
+    const r = mk('div', 'dcr', hash); r.append(tx('span', '', n)); r.onclick = () => openCh(n, get()); list.append(r);
+  });
+  const hd = mk('div', 'dpt'); hd.append(tx('span', '', 'Abhinaya Roleplay'), mk('span', '', chev('#b5bac1')));
+  const cta = tx('a', 'dcta', 'Gabung server'); cta.href = INV; cta.target = '_blank'; cta.rel = 'noopener';
+  panel.append(hd, list, cta);
+  const tabs = mk('div', 'dtb');
+  [['<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/>', 'Beranda', 1], ['<path d="M12 22a2.2 2.2 0 0 0 2.2-2.2H9.8A2.2 2.2 0 0 0 12 22zm6-6v-5a6 6 0 0 0-12 0v5l-2 2v1h16v-1z" fill="currentColor"/>', 'Notifikasi'], ['<circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21a8 8 0 0 1 16 0z" fill="currentColor"/>', 'Kamu']]
+    .forEach(([g, l, on]) => { const t = mk('div', 'dtab' + (on ? ' on' : ''), svg(g, 26)); t.append(tx('span', '', l)); if (!on) t.onclick = () => toast('Tidak tersedia di simulasi'); tabs.append(t); });
+  function openCh(n, items) {
+    const hd = mk('div', 'dhd'), back = tx('button', 'dbk', '‹'); back.onclick = () => chat.classList.remove('on');
+    hd.append(back, mk('span', 'dhs', hash), tx('b', '', n));
+    const ms = mk('div', 'dms'); let last = null, lastDay = '';
+    [...items].reverse().forEach(m => {
+      const d = new Date(m.time);
+      if (d.toDateString() !== lastDay) { lastDay = d.toDateString(); ms.append(tx('div', 'dds', d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }))); last = null; }
+      const grp = last && last.a === m.author && m.time - last.t < 420000, r = mk('div', 'dm' + (grp ? ' g' : '')), c = mk('div', 'dmc');
+      if (!grp) {
+        const av = tx('div', 'dav', (m.author[0] || '?').toUpperCase()); av.style.background = `hsl(${hue(m.author)} 55% 45%)`; r.append(av);
+        const h = mk('div', 'dmh'), nm = tx('b', '', m.author); nm.style.color = `hsl(${hue(m.author)} 80% 72%)`; h.append(nm, tx('small', '', dcTime(m.time))); c.append(h);
+      }
+      if (m.text) c.append(dcText(m.text));
+      (m.images || []).forEach(u => { const i = mk('img', 'dim2'); i.src = u; i.alt = 'Lampiran'; c.append(i); });
+      r.append(c); ms.append(r); last = { a: m.author, t: m.time };
+    });
+    if (!items.length) ms.append(tx('div', 'dds', 'Belum ada pesan'));
+    chat.replaceChildren(hd, ms, tx('div', 'dinp', 'Kamu tidak memiliki izin untuk mengirim pesan di channel ini.'));
+    chat.classList.add('on'); ms.scrollTop = ms.scrollHeight;
+  }
+  w.append(rail, panel, tabs, chat); return w;
 };
 function openApp(k, ico) {
   cl.forEach(f => f()); cl = [];
